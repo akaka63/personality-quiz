@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Metric } from './ui.jsx';
+import { Field, Metric } from './ui.jsx';
 
 const traits=[
   {name:'外向性',type:'交流を楽しむタイプ',feature:'人と話したり、場を盛り上げたりすることが活力になりやすい傾向です。',advice:'新しい活動を始めるときは、友人や仲間を誘うと楽しみながら続けやすくなります。',items:['初対面の人にも自分から話しかける。','大勢で過ごすと元気が出る。','会話の場で発言することが多い。','休日は人と会う予定を入れたい。']},
