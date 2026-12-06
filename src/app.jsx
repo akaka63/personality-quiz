@@ -13,16 +13,16 @@ const choices=['まったく当てはまらない','あまり当てはまらな�
 
 function RadarChart({ scores }) {
   const point = (i, radius) => [185 + Math.sin(i * 2 * Math.PI / 5) * radius, 147 - Math.cos(i * 2 * Math.PI / 5) * radius];
-  return <svg className="chart" viewBox="0 0 370 290" role="img" aria-label="性格傾向のレーダーチャート">
-    {[20, 40, 60, 80, 100].map(radius => <polygon key={radius} points={traits.map((_, i) => point(i, radius).join(',')).join(' ')} fill="none" stroke="#cad7ec" />)}
+  return <svg className="chart result-chart" viewBox="0 0 370 290" role="img" aria-label="性格傾向のレーダーチャート">
+    {[20, 40, 60, 80, 100].map(radius => <polygon key={radius} points={traits.map((_, i) => point(i, radius).join(',')).join(' ')} fill="none" stroke="#414654" />)}
     {traits.map(({ name }, i) => {
       const [x, y] = point(i, 100);
-      return <line key={name} x1="185" y1="147" x2={x} y2={y} stroke="#cad7ec" />;
+      return <line key={name} x1="185" y1="147" x2={x} y2={y} stroke="#414654" />;
     })}
-    <polygon points={scores.map((score, i) => point(i, score).join(',')).join(' ')} fill="#597fdb66" stroke="#224fb6" strokeWidth="2.5" />
+    <polygon points={scores.map((score, i) => point(i, score).join(',')).join(' ')} fill="#ba86e970" stroke="#e4bbff" strokeWidth="2.5" />
     {traits.map(({ name }, i) => {
       const [x, y] = point(i, 124);
-      return <text key={name} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize="14" fill="#192236">{name}</text>;
+      return <text key={name} x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize="14" fill="#e2e4ef">{name}</text>;
     })}
   </svg>;
 }
@@ -43,7 +43,7 @@ export function Personality() {
   }
 
   if (step < questions.length) {
-    return <section className="panel narrow stack">
+    return <section className="panel narrow stack quiz">
       <p className="muted">娯楽用の診断</p>
       <Field label={'質問 ' + (step + 1) + ' / ' + questions.length}><progress max={questions.length} value={step} /></Field>
       <h2 className="question" ref={heading} tabIndex={-1}>{questions[step].text}</h2>
@@ -53,7 +53,7 @@ export function Personality() {
           next[step] = i + 1;
           setAnswers(next);
           goTo(step + 1);
-        }}>{i + 1}　{choice}</button>
+        }}><span className="answer-number">{i + 1}</span>{choice}</button>
       )}</div>
       <button disabled={step === 0} onClick={() => goTo(step - 1)}>前の質問</button>
     </section>;
