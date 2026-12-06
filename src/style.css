@@ -197,3 +197,15 @@ td input[type=number] { width: 4.5em; }
 .answers button { display: flex; align-items: center; gap: 12px; padding: 8px 12px; min-height: 49px; text-align: left; font-weight: 650; }
 .answer-number { display: grid; place-items: center; flex: none; width: 25px; height: 25px; border-radius: 7px; color: var(--accent); background: #2b2237; font-variant-numeric: tabular-nums; }
 .result-chart { max-width: 430px; justify-self: center; background: var(--well); border: 1px solid var(--line); border-radius: 13px; }
+
+@media (min-width: 641px) {
+  .apphead {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    padding: clamp(20px, 2.5vw, 29px);
+  }
+  .head-controls { display: contents; }
+  .apphead .icon { grid-row: 1; grid-column: 1; align-self: start; margin-top: 5px; }
+  .apphead .source-link { grid-row: 1; grid-column: 3; justify-self: end; }
+  .apphead > :last-child { grid-row: 1; grid-column: 2; }
+}
