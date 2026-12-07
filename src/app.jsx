@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Field, Metric } from './ui.jsx';
+import { Field } from './ui.jsx';
 
 const traits=[
   {name:'外向性',type:'交流を楽しむタイプ',feature:'人と話したり、場を盛り上げたりすることが活力になりやすい傾向です。',advice:'新しい活動を始めるときは、友人や仲間を誘うと楽しみながら続けやすくなります。',items:['初対面の人にも自分から話しかける。','大勢で過ごすと元気が出る。','会話の場で発言することが多い。','休日は人と会う予定を入れたい。']},
@@ -65,7 +65,14 @@ export function Personality() {
   const highest = traits.filter((_, i) => scores[i] === Math.max(...scores));
   return <section className="panel narrow stack">
     <h2 ref={heading} tabIndex={-1}>診断結果</h2><RadarChart scores={scores} />
-    <div className="metrics">{traits.map(({ name }, i) => <Metric key={name} label={name}>{scores[i]} / 100</Metric>)}</div>
+    <div className="trait-directory">
+      {traits.map((trait, index) => <details key={trait.name}>
+        <summary><span>{trait.name}</span><strong>{scores[index]} / 100</strong></summary>
+        <meter min={0} max={100} value={scores[index]} aria-label={trait.name} />
+        <p>{trait.feature}</p>
+        <p>{trait.advice}</p>
+      </details>)}
+    </div>
     {highest.map(({ name, type, feature, advice }) => <div key={name}><h3>{type}</h3><p>{feature}</p><p>{advice}</p></div>)}
     <div className="row">
       <button onClick={() => goTo(step - 1)}>前の質問</button>
